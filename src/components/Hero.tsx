@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { LightOrbs } from "./LightOrbs";
+import { Reveal } from "./Reveal";
+import { Button } from "@/components/ui/button";
 import logo from "@/assets/logo-new.png";
 import serverRoom from "@/assets/server-room-hero.jpg";
 
 export function Hero() {
   return (
-    <section className="relative overflow-hidden pt-20 pb-32 min-h-[100vh] flex items-center isolate">
+    <section className="relative overflow-hidden py-24 min-h-[85vh] flex items-center isolate">
       {/* Server room background */}
       <div className="absolute inset-0 -z-20" aria-hidden>
         <img
@@ -28,95 +29,30 @@ export function Hero() {
       </div>
 
       <div className="relative mx-auto max-w-5xl px-6 text-center w-full">
-        {/* Big animated logo (replaces wordmark) */}
-        <motion.div
-          initial={{ opacity: 0, scale: 0.7, y: 30, filter: "blur(20px)" }}
-          animate={{ opacity: 1, scale: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
-          className="mx-auto flex items-center justify-center"
-        >
-          <motion.img
-            src={logo}
-            alt="PrePeak"
-            className="h-56 md:h-72 lg:h-96 w-auto drop-shadow-[0_0_60px_oklch(0.82_0.21_142_/_0.6)] border-slate-200"
-            animate={{ y: [0, -8, 0] }}
-            transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </motion.div>
+        <Reveal>
+          <img src={logo} alt="PREPEAK" className="mx-auto h-24 md:h-32 w-auto" />
 
-        <motion.h1
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.7 }}
-          className="mt-6 text-balance text-3xl md:text-5xl lg:text-6xl font-semibold tracking-tight leading-[1.05]"
-        >
-          AI-Powered Power Stability for AI Data Centers.
-        </motion.h1>
+          <h1 className="mt-8 text-balance text-4xl md:text-6xl lg:text-7xl font-semibold tracking-tight leading-[1.05]">
+            More AI Compute from{" "}
+            <span className="block text-primary">Existing Power Infrastructure.</span>
+          </h1>
 
-        <motion.p
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.85 }}
-          className="mx-auto mt-6 max-w-2xl text-pretty text-lg text-white whitespace-pre-line"
-        >
-          PrePeak predicts and mitigates ultra-fast GPU-driven power spikes in AI data centers
-          before they impact critical infrastructure - without modifying workloads.
-        </motion.p>
+          <p className="mt-6 text-lg md:text-2xl font-semibold text-white">
+            Predictive Power Orchestration for AI Data Centers.
+          </p>
+
+          <p className="mx-auto mt-5 max-w-3xl text-pretty text-base md:text-lg leading-relaxed text-white/80">
+            PREPEAK is designed to anticipate GPU-driven power fluctuations before they occur,
+            enabling data centers to prepare their power infrastructure, improve grid compatibility,
+            and unlock greater compute capacity - without throttling GPU workloads.
+          </p>
+
+          <Button asChild size="lg" className="mt-8 h-12 px-8 text-base font-semibold">
+            <a href="#contact">Request a Pilot</a>
+          </Button>
+        </Reveal>
       </div>
     </section>
-  );
-}
-
-function Heartbeat() {
-  // ECG-style waveform: flat baseline, P wave, QRS spike, T wave, flat
-  const d =
-    "M0,20 L18,20 L22,18 L26,22 L30,20 L40,20 L43,12 L46,30 L49,4 L52,32 L55,18 L58,20 L70,20 L74,16 L80,22 L84,20 L100,20";
-
-  return (
-    <div className="relative h-12 w-full overflow-hidden rounded-lg border border-primary/20 bg-surface/30 backdrop-blur-sm px-3 py-1">
-      <div className="absolute inset-0 bg-grid-fine opacity-20" aria-hidden />
-      <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="relative h-full w-full">
-        <defs>
-          <linearGradient id="ecgFade" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="oklch(0.86 0.2 142)" stopOpacity="0" />
-            <stop offset="20%" stopColor="oklch(0.86 0.2 142)" stopOpacity="1" />
-            <stop offset="80%" stopColor="oklch(0.86 0.2 142)" stopOpacity="1" />
-            <stop offset="100%" stopColor="oklch(0.86 0.2 142)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-
-        {/* Faint baseline (full path) */}
-        <path
-          d={d}
-          fill="none"
-          stroke="oklch(0.82 0.21 142 / 0.18)"
-          strokeWidth="0.6"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-        />
-
-        {/* Animated drawing pulse */}
-        <motion.path
-          d={d}
-          fill="none"
-          stroke="url(#ecgFade)"
-          strokeWidth="1.1"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          style={{
-            filter: "drop-shadow(0 0 4px oklch(0.86 0.2 142 / 0.9))",
-          }}
-          initial={{ pathLength: 0, pathOffset: 0 }}
-          animate={{ pathLength: [0, 1, 1], pathOffset: [0, 0, 1] }}
-          transition={{
-            duration: 2,
-            times: [0, 0.7, 1],
-            repeat: Infinity,
-            ease: "easeInOut",
-          }}
-        />
-      </svg>
-    </div>
   );
 }
 
@@ -190,105 +126,6 @@ function ServerLeds() {
           transition={{ duration: 2.4, repeat: Infinity, ease: "linear", delay: i * 0.6 }}
         />
       ))}
-    </div>
-  );
-}
-
-function SpikeWaveform() {
-  const points = [
-    [0, 60],
-    [8, 58],
-    [15, 62],
-    [22, 55],
-    [30, 60],
-    [38, 50],
-    [44, 65],
-    [50, 18],
-    [54, 70],
-    [60, 55],
-    [68, 60],
-    [76, 52],
-    [84, 58],
-    [92, 56],
-    [100, 60],
-  ];
-  const path = points.map((p, i) => `${i === 0 ? "M" : "L"}${p[0]},${p[1]}`).join(" ");
-
-  return (
-    <div className="relative rounded-2xl border border-border bg-surface/40 p-6 backdrop-blur-xl shadow-[var(--shadow-card)]">
-      <div className="absolute inset-0 bg-grid-fine rounded-2xl opacity-40" aria-hidden />
-      <div className="relative flex items-center justify-between text-xs font-mono text-muted-foreground mb-3">
-        <span>// gpu_load.signal</span>
-        <span className="flex items-center gap-1.5">
-          <span className="h-1.5 w-1.5 rounded-full bg-primary animate-pulse" /> predicting
-        </span>
-      </div>
-      <svg viewBox="0 0 100 80" className="relative w-full h-56" preserveAspectRatio="none">
-        <defs>
-          <linearGradient id="wave" x1="0" y1="0" x2="1" y2="0">
-            <stop offset="0%" stopColor="oklch(0.86 0.2 140)" stopOpacity="0.3" />
-            <stop offset="50%" stopColor="oklch(0.86 0.2 140)" stopOpacity="1" />
-            <stop offset="100%" stopColor="oklch(0.6 0.22 150)" stopOpacity="0.3" />
-          </linearGradient>
-          <linearGradient id="fill" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="oklch(0.82 0.21 142)" stopOpacity="0.25" />
-            <stop offset="100%" stopColor="oklch(0.82 0.21 142)" stopOpacity="0" />
-          </linearGradient>
-        </defs>
-        <motion.path
-          d={`${path} L100,80 L0,80 Z`}
-          fill="url(#fill)"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 1.5, delay: 1.8 }}
-        />
-        <motion.path
-          d={path}
-          fill="none"
-          stroke="url(#wave)"
-          strokeWidth="0.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          initial={{ pathLength: 0 }}
-          animate={{ pathLength: 1 }}
-          transition={{ duration: 2, delay: 1.6, ease: "easeInOut" }}
-        />
-        <motion.g
-          initial={{ opacity: 0, scale: 0 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ duration: 0.4, delay: 3 }}
-          style={{ transformOrigin: "50px 18px" }}
-        >
-          <circle cx="50" cy="18" r="1.6" fill="oklch(0.86 0.2 140)" />
-          <motion.circle
-            cx="50"
-            cy="18"
-            r="1.6"
-            fill="none"
-            stroke="oklch(0.86 0.2 140)"
-            strokeWidth="0.3"
-            animate={{ r: [1.6, 5, 1.6], opacity: [0.9, 0, 0.9] }}
-            transition={{ duration: 2, repeat: Infinity }}
-          />
-        </motion.g>
-        <motion.line
-          x1="50"
-          y1="0"
-          x2="50"
-          y2="80"
-          stroke="oklch(0.86 0.2 140 / 0.5)"
-          strokeWidth="0.2"
-          strokeDasharray="1 1"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 3 }}
-        />
-      </svg>
-      <div className="relative mt-3 flex items-center justify-between text-[10px] font-mono text-muted-foreground">
-        <span>t-1000ms</span>
-        <span className="text-primary">⚡ spike predicted</span>
-        <span>t+0</span>
-      </div>
     </div>
   );
 }

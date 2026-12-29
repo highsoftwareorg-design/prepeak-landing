@@ -1,68 +1,62 @@
-import { motion } from "framer-motion";
-import { AlertTriangle } from "lucide-react";
+import { Diamond } from "lucide-react";
+import { Reveal } from "./Reveal";
 
-const results = [
+const items = [
+  "Grid ramp-rate constraints",
+  "Underutilized power capacity",
+  "Increased infrastructure stress",
   "Higher infrastructure costs",
-  "Stranded power capacity",
-  "Reduced operational efficiency",
-  "Increased risk to uptime",
+  "Limitations on AI compute expansion",
 ];
 
 export function Problem() {
   return (
-    <section id="problem" className="relative py-32 border-t border-border/40">
-      <div className="absolute inset-0 bg-grid-fine opacity-30" aria-hidden />
-      <div className="relative mx-auto max-w-4xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-xs font-mono uppercase tracking-widest text-primary">The Problem</p>
-          <h2 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
-            AI data centers are facing a new kind of{" "}
-            <span className="text-gradient-accent">power instability.</span>
-          </h2>
+    <section id="problem" className="relative scroll-mt-20 py-24">
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid items-start gap-12 lg:grid-cols-[3fr_2fr]">
+          <Reveal>
+            <p className="text-xs font-mono uppercase tracking-widest text-primary">The Problem</p>
+            <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-balance">
+              AI workloads are changing the rules of power infrastructure.
+            </h2>
+            <div className="mt-8 space-y-5 text-base md:text-lg leading-relaxed text-white/80">
+              <p>
+                Modern AI data centers experience rapid, synchronized increases and decreases in
+                electrical demand as thousands of GPUs operate together.
+              </p>
+              <p>
+                These fluctuations create a growing mismatch between the dynamic power demands of AI
+                computing and the operating constraints of electrical grids and critical power
+                infrastructure.
+              </p>
+              <p>
+                Without advance visibility, operators may be forced to maintain additional power
+                reserves or oversize infrastructure, limiting the amount of AI compute they can
+                deploy.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="mt-10 space-y-6 text-xl text-white/90 leading-relaxed">
-            <p>
-              Modern GPU clusters create ultra-fast, synchronized power spikes that traditional
-              electrical infrastructure was never designed to handle.
-            </p>
-            <p>
-              In milliseconds, these sudden load transients can push UPS systems into bypass mode,
-              increase battery stress, and create costly downtime risks.
-            </p>
-            <p>
-              To protect against these events, operators are forced to overbuild infrastructure,
-              adding larger battery systems or leaving up to 30% of power capacity underutilized as
-              a safety margin.
-            </p>
-          </div>
-
-          <div className="mt-10 glass rounded-2xl p-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">The result</p>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {results.map((r) => (
-                <li key={r} className="flex items-start gap-3 text-foreground/90">
-                  <AlertTriangle className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2} />
-                  <span>{r}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className="mt-10 text-xl text-foreground leading-relaxed">
-            The problem isn&apos;t energy.
-            <br />
-            It&apos;s the inability to{" "}
-            <span className="text-gradient-accent font-semibold">
-              predict and control power spikes
-            </span>{" "}
-            before they happen.
+          <Reveal delay={0.1}>
+            <div className="glass rounded-xl border-t-2 border-t-primary p-6">
+              <h3 className="text-lg font-semibold">The Result</h3>
+              <ul className="mt-3 divide-y divide-border">
+                {items.map((item) => (
+                  <li key={item} className="flex items-start gap-3 py-3 text-foreground/90">
+                    <Diamond className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
+        <Reveal>
+          <p className="mt-14 max-w-4xl border-l-4 border-primary pl-6 text-xl md:text-2xl font-semibold leading-relaxed">
+            The challenge is not just how much power AI consumes, but how quickly its demand
+            changes.
           </p>
-        </motion.div>
+        </Reveal>
       </div>
     </section>
   );

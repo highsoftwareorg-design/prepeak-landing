@@ -7,7 +7,8 @@ import logo from "@/assets/navbar-logo.png";
 const links = [
   { label: "The Problem", href: "#problem" },
   { label: "The Solution", href: "#solution" },
-  { label: "How it Works", href: "#how" },
+  { label: "How It Works", href: "#how" },
+  { label: "Contact", href: "#contact" },
 ];
 
 export function Navbar() {
@@ -37,7 +38,6 @@ export function Navbar() {
             whileHover={{ rotate: -4, scale: 1.05 }}
             transition={{ type: "spring", stiffness: 300, damping: 18 }}
           />
-          <span className="font-semibold tracking-tight text-foreground -ml-1">{"\n"}</span>
         </Link>
 
         <nav className="hidden md:flex items-center gap-8">
@@ -57,12 +57,10 @@ export function Navbar() {
 
         <Button
           asChild
-          size="sm"
-          className="bg-gradient-to-r from-primary to-primary/80 text-primary-foreground
-                     hover:from-primary hover:to-primary shadow-[0_4px_16px_-4px] shadow-primary/50
-                     transition-transform hover:scale-105 text-lg"
+          variant="outline"
+          className="border-primary/60 bg-transparent font-semibold text-primary hover:bg-primary/10 hover:text-primary"
         >
-          <a href="#contact">Contact</a>
+          <a href="#contact">Request a Pilot</a>
         </Button>
       </div>
     </motion.header>

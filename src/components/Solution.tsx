@@ -1,74 +1,66 @@
-import { motion } from "framer-motion";
 import { Check } from "lucide-react";
+import { Reveal } from "./Reveal";
 
-const benefits = [
-  "Prevention of UPS bypass events",
-  "Reduced battery degradation",
-  "Improved power stability",
-  "Better utilization of existing power capacity",
-  "Reduced need for costly infrastructure oversizing",
-  "Protection of AI workload performance without interfering with computation",
+const items = [
+  "Greater AI compute capacity within existing power limits",
+  "Improved grid compatibility",
+  "Better utilization of existing power infrastructure",
+  "Reduced electrical infrastructure stress",
+  "Reduced need for unnecessary infrastructure oversizing",
+  "No GPU throttling",
 ];
 
 export function Solution() {
   return (
-    <section id="solution" className="relative py-32 border-t border-border/40">
-      <div className="absolute inset-0 bg-grid-fine opacity-30" aria-hidden />
-      <div className="relative mx-auto max-w-4xl px-6">
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, margin: "-80px" }}
-          transition={{ duration: 0.6 }}
-        >
-          <p className="text-xs font-mono uppercase tracking-widest text-primary">The Solution</p>
-          <h2 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
-            An AI-powered{" "}
-            <span className="text-gradient-accent">predictive infrastructure layer.</span>
-          </h2>
+    <section
+      id="solution"
+      className="relative scroll-mt-20 py-24 border-y border-border/40 bg-surface/50"
+    >
+      <div className="mx-auto max-w-7xl px-6">
+        <div className="grid items-start gap-12 lg:grid-cols-[3fr_2fr]">
+          <Reveal>
+            <p className="text-xs font-mono uppercase tracking-widest text-primary">The Solution</p>
+            <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-balance">
+              Start the ramp before the load arrives.
+            </h2>
+            <div className="mt-8 space-y-5 text-base md:text-lg leading-relaxed text-white/80">
+              <p>
+                PREPEAK is an AI-powered predictive infrastructure layer designed to forecast
+                electrical load fluctuations using approved operational signals, GPU telemetry,
+                electrical data, and infrastructure operating constraints.
+              </p>
+              <p>
+                With a target prediction horizon of 1-30 seconds, PREPEAK is designed to start
+                raising grid draw before the load arrives, by charging batteries. When GPU power
+                demand rises, the batteries cover the gap while the grid catches up. When the load
+                drops, they absorb the excess while grid draw ramps down gradually.
+              </p>
+              <p>
+                PREPEAK operates at the infrastructure layer without modifying or throttling GPU
+                workloads.
+              </p>
+              <p>
+                PREPEAK is designed to operate entirely on-premises, within the customer’s secure
+                environment, without requiring cloud connectivity or the transfer of sensitive
+                workload data.
+              </p>
+            </div>
+          </Reveal>
 
-          <div className="mt-10 space-y-6 text-xl text-white/90 leading-relaxed">
-            <p>
-              PrePeak is an AI-powered predictive infrastructure layer designed to manage power
-              transients in AI data centers.
-            </p>
-            <p>
-              The system continuously monitors real-time electrical, thermal, and infrastructure
-              telemetry data from GPUs and power systems, identifying patterns that indicate
-              imminent power spikes before they occur.
-            </p>
-            <p>
-              When a potential event is detected, PrePeak automatically activates ultra-fast energy
-              buffers such as flywheels, supercapacitors, or energy storage systems to stabilize the
-              infrastructure and prevent excessive stress on the UPS.
-            </p>
-            <p>
-              Unlike other approaches, PrePeak does not modify, throttle, or interfere with customer
-              GPU workloads. The system operates entirely at the power infrastructure layer, without
-              impacting compute performance, latency, or SLA commitments.
-            </p>
-          </div>
-
-          <div className="mt-10 glass rounded-2xl p-8">
-            <p className="font-mono text-xs uppercase tracking-widest text-primary">Key benefits</p>
-            <ul className="mt-4 grid gap-3 sm:grid-cols-2">
-              {benefits.map((b) => (
-                <li key={b} className="flex items-start gap-3 text-foreground/90">
-                  <Check className="mt-1 h-4 w-4 shrink-0 text-primary" strokeWidth={2.5} />
-                  <span>{b}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <p className="mt-10 text-xl text-foreground leading-relaxed">
-            Instead of reacting after a power spike impacts the system,{" "}
-            <span className="text-gradient-accent font-semibold">
-              PrePeak predicts and mitigates the event in real time
-            </span>{" "}
-            before it happens.
-          </p>
-        </motion.div>
+          <Reveal delay={0.1}>
+            <div className="glass rounded-xl border-t-2 border-t-primary p-6">
+              <h3 className="text-lg font-semibold">Key Benefits</h3>
+              <ul className="mt-3 divide-y divide-border">
+                {items.map((item) => (
+                  <li key={item} className="flex items-start gap-3 py-3 text-foreground/90">
+                    <Check className="mt-1 h-4 w-4 shrink-0 text-primary" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Reveal>
+        </div>
       </div>
     </section>
   );

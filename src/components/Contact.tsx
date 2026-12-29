@@ -1,4 +1,5 @@
 import { motion } from "framer-motion";
+import { Link } from "@tanstack/react-router";
 import { useState, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -89,13 +90,16 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative py-32 border-t border-border/40 overflow-hidden">
+    <section
+      id="contact"
+      className="relative scroll-mt-20 py-24 border-t border-border/40 overflow-hidden"
+    >
       <div
         className="absolute inset-0"
         style={{ background: "var(--gradient-hero)" }}
         aria-hidden
       />
-      <div className="relative mx-auto max-w-5xl px-6">
+      <div className="relative mx-auto max-w-7xl px-6">
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -105,10 +109,17 @@ export function Contact() {
         >
           <div>
             <p className="text-xs font-mono uppercase tracking-widest text-primary">Contact</p>
-            <h2 className="mt-3 text-4xl md:text-5xl font-semibold tracking-tight">
-              Get in <span className="text-gradient-accent">touch</span>.
+            <h2 className="mt-4 text-3xl md:text-5xl font-semibold tracking-tight leading-[1.1] text-balance">
+              Prepare Your Infrastructure for the Next Wave of AI.
             </h2>
-            <p className="mt-4 text-white/90 leading-relaxed max-w-md text-xl">Get in touch</p>
+            <Button
+              type="button"
+              size="lg"
+              className="mt-8 h-12 px-8 text-base font-semibold"
+              onClick={() => nameRef.current?.focus()}
+            >
+              Request a Pilot
+            </Button>
           </div>
 
           <form
@@ -116,9 +127,10 @@ export function Contact() {
             noValidate
             className="rounded-2xl p-6 space-y-4 bg-black/70 border border-green-500/20"
           >
-            <div className="grid grid-cols-2 gap-4">
+            <h3 className="text-xl font-semibold">Get in touch</h3>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div>
-                <label className="text-base text-white font-mono">NAME</label>
+                <label className="text-sm font-semibold text-white">Name</label>
                 <div className="relative">
                   <Input
                     ref={nameRef}
@@ -133,7 +145,7 @@ export function Contact() {
                 </div>
               </div>
               <div>
-                <label className="text-base text-white font-mono">COMPANY</label>
+                <label className="text-sm font-semibold text-white">Company</label>
                 <Input
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
@@ -142,7 +154,7 @@ export function Contact() {
               </div>
             </div>
             <div>
-              <label className="text-base text-white font-mono">EMAIL</label>
+              <label className="text-sm font-semibold text-white">Email</label>
               <div className="relative">
                 <Input
                   ref={emailRef}
@@ -158,7 +170,7 @@ export function Contact() {
               </div>
             </div>
             <div>
-              <label className="text-base font-mono text-white">MESSAGE</label>
+              <label className="text-sm font-semibold text-white">Message</label>
               <div className="relative">
                 <Textarea
                   ref={messageRef}
@@ -185,7 +197,10 @@ export function Contact() {
                   }}
                 />
                 <label htmlFor="privacy" className="text-sm text-white">
-                  I agree to the Privacy Policy
+                  I agree to the{" "}
+                  <Link to="/privacy" className="text-primary hover:underline">
+                    Privacy Policy
+                  </Link>
                 </label>
               </div>
               {fieldError?.field === "privacy" && (
@@ -201,7 +216,7 @@ export function Contact() {
               size="lg"
               className="w-full h-12 text-base font-semibold bg-[image:var(--gradient-cta)] text-primary-foreground shadow-[0_8px_30px_-8px] shadow-primary/60 transition-transform hover:scale-[1.02]"
             >
-              {sent ? "Message sent ✓" : loading ? "Sending..." : "send"}
+              {sent ? "Message sent ✓" : loading ? "Sending..." : "Send"}
             </Button>
 
             {error && (

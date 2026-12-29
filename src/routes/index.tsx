@@ -10,22 +10,21 @@ import { Team } from "@/components/Team";
 import { Contact } from "@/components/Contact";
 import { Footer } from "@/components/Footer";
 import { ScrollToTop } from "@/components/ScrollToTop";
-import { SectionDivider } from "@/components/SectionDivider";
+import { Highlights } from "@/components/Highlights";
 
 export const Route = createFileRoute("/")({
   head: () => ({
     meta: [
-      { title: "PrePeak.ai — Predict Spikes. Protect Uptime." },
+      { title: "PREPEAK.ai — Predictive Power Orchestration for AI Data Centers" },
       {
         name: "description",
         content:
-          "PrePeak's embedded AI control layer predicts GPU power spikes 1000ms before they occur, preventing downtime and unlocking 30% of stranded power capacity in AI data centers.",
+          "PREPEAK is designed to anticipate GPU-driven power fluctuations before they occur, helping AI data centers unlock greater compute capacity without throttling GPU workloads.",
       },
-      { property: "og:title", content: "PrePeak.ai — We act before the peak" },
+      { property: "og:title", content: "PREPEAK.ai — We act before the peak" },
       {
         property: "og:description",
-        content:
-          "AI-powered power stability for AI data centers. From reactive to predictive power management.",
+        content: "More AI compute from existing power infrastructure.",
       },
     ],
   }),
@@ -44,15 +43,11 @@ function Index() {
       <Navbar />
       <main id="main-content">
         <Hero />
-        <SectionDivider />
+        <Highlights />
         <Problem />
-        <SectionDivider />
         <Solution />
-        <SectionDivider />
         <ProcessTimeline />
-        <SectionDivider />
         <Team />
-        <SectionDivider flip />
         <Contact />
       </main>
       <Footer />
