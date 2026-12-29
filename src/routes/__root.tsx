@@ -91,14 +91,16 @@ export const Route = createRootRoute({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Lovable App" },
-      { name: "description", content: "Lovable Generated Project" },
-      { name: "author", content: "Lovable" },
-      { property: "og:title", content: "Lovable App" },
-      { property: "og:description", content: "Lovable Generated Project" },
+      { title: "PREPEAK.ai — Predictive Power Orchestration for AI Data Centers" },
+      { name: "description", content: "More AI compute from existing power infrastructure." },
+      { name: "author", content: "PREPEAK" },
+      { property: "og:title", content: "PREPEAK.ai — We act before the peak" },
+      {
+        property: "og:description",
+        content: "More AI compute from existing power infrastructure.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
-      { name: "twitter:site", content: "@Lovable" },
     ],
     links: [
       {
